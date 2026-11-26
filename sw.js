@@ -1,4 +1,4 @@
-const CACHE_NAME = 'weekly-wallet-v2';
+const CACHE_NAME = 'weekly-wallet-v3';
 const ASSETS_TO_CACHE = [
     './',
     './index.html',
