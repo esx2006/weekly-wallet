@@ -1,0 +1,398 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#0d9488" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>محفظتي الأسبوعية</title>
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" href="./icon.svg" />
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --primary: #0d9488;
+            --primary-hover: #0f766e;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --success: #10b981;
+            --input-bg: #f1f5f9;
+        }
+
+        body.dark {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --border: #334155;
+            --primary: #14b8a6;
+            --primary-hover: #0d9488;
+            --input-bg: #0f172a;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            transition: background 0.25s, color 0.25s;
+            padding-bottom: 40px;
+        }
+
+        .container {
+            max-width: 520px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            gap: 8px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 800;
+            font-size: 1.15rem;
+        }
+
+        .controls {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        select, button, input {
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--text);
+            padding: 8px 12px;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        button {
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.15s;
+        }
+
+            button:active {
+                transform: scale(0.97);
+            }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+        }
+
+            .btn-primary:hover {
+                background: var(--primary-hover);
+            }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+        }
+
+        .btn-danger {
+            background: rgba(239,68,68,0.12);
+            color: var(--danger);
+            border: none;
+        }
+
+        /* Cards & Summary */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 14px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+
+        .balance-hero {
+            background: linear-gradient(135deg, #0d9488, #0f766e);
+            color: #fff;
+            border: none;
+        }
+
+        .balance-label {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .balance-amount {
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 6px 0;
+            direction: ltr;
+            text-align: right;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            font-size: 0.85rem;
+        }
+
+        /* Smart Daily Cap Alert */
+        .alert-box {
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+
+        .alert-ok {
+            background: rgba(16,185,129,0.14);
+            color: var(--success);
+        }
+
+        .alert-warn {
+            background: rgba(245,158,11,0.16);
+            color: var(--warning);
+        }
+
+        .alert-over {
+            background: rgba(239,68,68,0.15);
+            color: var(--danger);
+        }
+
+        /* Quick Tags */
+        .quick-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .tag-btn {
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Forms */
+        .row-form {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+            .row-form input {
+                background: var(--input-bg);
+                flex: 1;
+                min-width: 0;
+            }
+
+        /* Tabs */
+        .tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+
+        .tab-btn {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 9px 4px;
+            font-size: 0.85rem;
+        }
+
+            .tab-btn.active {
+                background: var(--primary);
+                color: #fff;
+                border-color: var(--primary);
+            }
+
+        .tab-content {
+            display: none;
+        }
+
+            .tab-content.active {
+                display: block;
+            }
+
+        /* List Items */
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+            .item-row:last-child {
+                border-bottom: none;
+            }
+
+        .item-title {
+            font-weight: 600;
+        }
+
+        .item-meta {
+            font-size: 0.78rem;
+            color: var(--muted);
+        }
+
+        .item-price {
+            font-weight: 700;
+            color: var(--danger);
+            margin-left: 8px;
+        }
+
+        .section-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin: 0 0 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="brand">💳 محفظتي الأسبوعية</div>
+            <div class="controls">
+                <select id="currencySelect" aria-label="اختر العملة">
+                    <option value="ل.س">ل.س (سوري)</option>
+                    <option value="₺">₺ (تركي)</option>
+                    <option value="$">$ (دولار)</option>
+                </select>
+                <button id="themeToggle" class="btn-outline" title="تبديل الوضع الليلي">🌙</button>
+            </div>
+        </header>
+
+        <!-- Hero Balance Card -->
+        <div class="card balance-hero">
+            <div class="balance-label">الرصيد المتبقي للأسبوع الحالي</div>
+            <div class="balance-amount" id="remainingBalance">0 ل.س</div>
+            <div class="stats-row">
+                <div>دخل الأسبوع: <strong id="displayIncome">0 ل.س</strong></div>
+                <div>إجمالي المصاريف: <strong id="displaySpent">0 ل.س</strong></div>
+            </div>
+        </div>
+
+        <!-- Smart Daily Cap Banner -->
+        <div id="dailyCapBanner" class="alert-box alert-ok">
+            <span>السقف اليومي المقترح: <strong id="dailyAllowance">0</strong></span>
+            <span id="todaySpentLabel">صرف اليوم: 0</span>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="tab-week">🛒 الأسبوع الحالي</button>
+            <button class="tab-btn" data-tab="tab-savings">🏦 الادخار والاستثمار</button>
+            <button class="tab-btn" data-tab="tab-backup">📦 السجل والنسخ</button>
+        </div>
+
+        <!-- TAB 1: CURRENT WEEK -->
+        <div id="tab-week" class="tab-content active">
+            <div class="card">
+                <h3 class="section-title">1. تحديد دخل بداية الأسبوع</h3>
+                <div class="row-form">
+                    <input type="number" id="incomeInput" placeholder="أدخل دخل الأسبوع الكلي..." />
+                    <button id="saveIncomeBtn" class="btn-primary">تحديث الدخل</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="section-title">2. تسجيل غرض اشتريته</h3>
+                <div class="quick-tags" id="quickTagsContainer"></div>
+                <div class="row-form">
+                    <input type="text" id="itemNameInput" placeholder="اسم الغرض (مثلاً: قهوة)" />
+                    <input type="number" id="itemPriceInput" placeholder="السعر" />
+                </div>
+                <div class="row-form">
+                    <button id="addExpenseBtn" class="btn-primary" style="flex:2;">خصم وحفظ الغرض</button>
+                    <button id="addQuickTagBtn" class="btn-outline" style="flex:1;" title="حفظ كزر سريع">+ اختصار</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="section-title">مشتريات هذا الأسبوع (<span id="itemsCount">0</span>)</h3>
+                <div id="expensesList"></div>
+            </div>
+        </div>
+
+        <!-- TAB 2: SAVINGS & INVESTMENT -->
+        <div id="tab-savings" class="tab-content">
+            <div class="card">
+                <h3 class="section-title">ترحيل فائض الأسبوع وبدء أسبوع جديد</h3>
+                <p style="font-size:0.85rem; color:var(--muted); margin-top:0;">
+                    سيتم نقل الرصيد المتبقي (<strong id="surplusPreview">0</strong>) إلى محفظة الادخار والاستثمار وأرشفة هذا الأسبوع.
+                </p>
+                <div class="row-form">
+                    <input type="number" id="investRatioInput" value="50" min="0" max="100" />
+                    <span style="align-self:center; font-size:0.85rem;">% للاستثمار والباقي ادخار</span>
+                </div>
+                <button id="closeWeekBtn" class="btn-primary" style="width:100%;">إغلاق الأسبوع وترحيل الفائض</button>
+            </div>
+
+            <div class="card">
+                <h3 class="section-title">رصيدك التراكمي المحفوظ</h3>
+                <div class="item-row">
+                    <span>💰 صندوق الادخار الطارئ</span>
+                    <strong id="totalSavingsDisplay">0 ل.س</strong>
+                </div>
+                <div class="item-row">
+                    <span>📈 محفظة الاستثمار</span>
+                    <strong id="totalInvestDisplay">0 ل.س</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: HISTORY & BACKUP -->
+        <div id="tab-backup" class="tab-content">
+            <div class="card">
+                <h3 class="section-title">النسخ الاحتياطي أوفلاين</h3>
+                <p style="font-size:0.82rem; color:var(--muted);">احفظ نسخة من بياناتك على هاتفك أو استعدها في أي وقت.</p>
+                <div class="row-form">
+                    <button id="exportJsonBtn" class="btn-primary" style="flex:1;">⬇️ تصدير ملف احتياطي</button>
+                    <button id="importJsonBtn" class="btn-outline" style="flex:1;">⬆️ استعادة نسخة</button>
+                    <input type="file" id="importFileInput" accept=".json" style="display:none;" />
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="section-title">سجل الأسابيع السابقة</h3>
+                <div id="historyList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./app.js"></script>
+</body>
+</html>
