@@ -1,5 +1,5 @@
 // ==========================================
-// 1. ????? ????? ???????? ??????? IndexedDB
+// 1. ????? ???????? ??????? IndexedDB
 // ==========================================
 const DB_NAME = 'WeeklyWalletDB';
 const DB_VERSION = 1;
@@ -51,7 +51,7 @@ if ('serviceWorker' in navigator) {
 }
 
 // ==========================================
-// 3. ?????? ?????????? ????? ???????
+// 3. ???????? ?????????? ????? ???????
 // ==========================================
 let appState = {
     currency: '?.?',
@@ -62,7 +62,8 @@ let appState = {
     quickTags: [
         { name: '????', price: 15000 },
         { name: '???????', price: 10000 },
-        { name: '???', price: 8000 }
+        { name: '???', price: 8000 },
+        { name: '????', price: 45000 }
     ],
     totalSavings: 0,
     totalInvestment: 0,
@@ -78,20 +79,23 @@ function getTodayDateStr() {
     return new Date().toISOString().split('T')[0];
 }
 
-// ????? ??????? ???????
 function renderUI() {
-    // ????? ?????? ???????
     document.body.classList.toggle('dark', appState.darkMode);
     document.getElementById('themeToggle').textContent = appState.darkMode ? '??' : '??';
     document.getElementById('currencySelect').value = appState.currency;
 
-    // ???????? ????????
     const totalSpent = appState.expenses.reduce((sum, item) => sum + Number(item.price), 0);
     const remaining = appState.weeklyIncome - totalSpent;
+    const savePct = appState.weeklyIncome > 0
+        ? Math.max(0, Math.round((remaining / appState.weeklyIncome) * 100))
+        : 0;
 
     document.getElementById('remainingBalance').textContent = formatMoney(remaining);
     document.getElementById('displayIncome').textContent = formatMoney(appState.weeklyIncome);
     document.getElementById('displaySpent').textContent = formatMoney(totalSpent);
+    document.getElementById('savingRateBadge').textContent = `???????: ${savePct}%`;
+    document.getElementById('budgetProgressBar').style.width = `${Math.min(100, savePct)}%`;
+
     document.getElementById('surplusPreview').textContent = formatMoney(Math.max(0, remaining));
     document.getElementById('totalSavingsDisplay').textContent = formatMoney(appState.totalSavings);
     document.getElementById('totalInvestDisplay').textContent = formatMoney(appState.totalInvestment);
@@ -107,24 +111,28 @@ function renderUI() {
     const dailyAllowance = Math.max(0, Math.round((remaining + todaySpent) / daysLeft));
 
     document.getElementById('dailyAllowance').textContent = formatMoney(dailyAllowance);
-    document.getElementById('todaySpentLabel').textContent = `??? ?????: ${formatMoney(todaySpent)}`;
+    document.getElementById('todaySpentLabel').textContent = formatMoney(todaySpent);
 
     const banner = document.getElementById('dailyCapBanner');
-    banner.className = 'alert-box ' + (
-        dailyAllowance > 0 && todaySpent > dailyAllowance
-            ? 'alert-over'
-            : dailyAllowance > 0 && todaySpent >= dailyAllowance * 0.8
-                ? 'alert-warn'
-                : 'alert-ok'
-    );
+    const hint = document.getElementById('dailyCapHint');
+    if (dailyAllowance > 0 && todaySpent > dailyAllowance) {
+        banner.className = 'smart-banner over';
+        hint.textContent = '?????: ?????? ??? ?????? ?? ????? ??? ???? ????????';
+    } else if (dailyAllowance > 0 && todaySpent >= dailyAllowance * 0.8) {
+        banner.className = 'smart-banner warn';
+        hint.textContent = '?????? ?? ???? ?????? ???????';
+    } else {
+        banner.className = 'smart-banner ok';
+        hint.textContent = '???? ????? ??? ????????? ???????';
+    }
 
     // ????? ???????? ???????
     const tagsBox = document.getElementById('quickTagsContainer');
     tagsBox.innerHTML = '';
     appState.quickTags.forEach((tag, idx) => {
         const btn = document.createElement('button');
-        btn.className = 'tag-btn';
-        btn.innerHTML = `? ${tag.name} (${Number(tag.price).toLocaleString('en-US')})`;
+        btn.className = 'chip';
+        btn.innerHTML = `? ${tag.name} • <strong>${Number(tag.price).toLocaleString('en-US')}</strong>`;
         btn.onclick = () => {
             document.getElementById('itemNameInput').value = tag.name;
             document.getElementById('itemPriceInput').value = tag.price;
@@ -139,41 +147,49 @@ function renderUI() {
 
     // ????? ??????? ???????
     const listEl = document.getElementById('expensesList');
-    document.getElementById('itemsCount').textContent = appState.expenses.length;
+    document.getElementById('itemsCount').textContent = `${appState.expenses.length} ???`;
     if (appState.expenses.length === 0) {
-        listEl.innerHTML = '<p style="color:var(--muted); font-size:0.85rem;">?? ???? ?? ??????? ??? ??????? ???.</p>';
+        listEl.innerHTML = '<div class="empty-msg">?? ???? ??????? ????? ??? ??????? ??? ?</div>';
     } else {
         listEl.innerHTML = appState.expenses
             .slice()
             .reverse()
             .map((item) => `
-        <div class="item-row">
-          <div>
-            <div class="item-title">${item.name}</div>
-            <div class="item-meta">${new Date(item.date).toLocaleDateString('ar-EG')}</div>
+        <div class="tx-item">
+          <div class="tx-info">
+            <div class="tx-icon">???</div>
+            <div>
+              <div class="tx-name">${item.name}</div>
+              <div class="tx-date">${new Date(item.date).toLocaleDateString('ar-EG', { weekday: 'short', month: 'short', day: 'numeric' })}</div>
+            </div>
           </div>
-          <div>
-            <span class="item-price">- ${formatMoney(item.price)}</span>
-            <button class="btn-danger" onclick="deleteExpense('${item.id}')">?</button>
+          <div class="tx-right">
+            <span class="tx-amount">- ${formatMoney(item.price)}</span>
+            <button class="del-btn" onclick="deleteExpense('${item.id}')">?</button>
           </div>
         </div>
       `)
             .join('');
     }
 
-    // ??? ???????? ???????
+    // ????? ????????
+    const ratingText = savePct >= 30 ? '???????: ?????? ??' : savePct >= 15 ? '???????: ????? ??' : '???????: ????? ?????? ?';
+    document.getElementById('shareRating').textContent = ratingText;
+    document.getElementById('shareSummaryText').textContent = `???? ??????? ???????: ${savePct}% | ??? ????????? ???????: ${appState.expenses.length}`;
+
+    // ???????
     const histEl = document.getElementById('historyList');
     if (appState.history.length === 0) {
-        histEl.innerHTML = '<p style="color:var(--muted); font-size:0.85rem;">?? ???? ?????? ?????? ???.</p>';
+        histEl.innerHTML = '<div class="empty-msg">?? ??? ????? ?? ????? ???.</div>';
     } else {
         histEl.innerHTML = appState.history
             .slice()
             .reverse()
             .map((h) => `
-        <div class="item-row">
+        <div class="tx-item">
           <div>
-            <div class="item-title">????? ${new Date(h.closedAt).toLocaleDateString('ar-EG')}</div>
-            <div class="item-meta">?????: ${h.income.toLocaleString()} | ???????: ${h.spent.toLocaleString()}</div>
+            <div class="tx-name">????? ${new Date(h.closedAt).toLocaleDateString('ar-EG')}</div>
+            <div class="tx-date">?????: ${h.income.toLocaleString()} | ???????: ${h.spent.toLocaleString()} ${h.note ? '• ' + h.note : ''}</div>
           </div>
           <strong style="color:var(--success);">+ ${h.surplus.toLocaleString()} ${h.currency}</strong>
         </div>
@@ -193,7 +209,7 @@ window.deleteExpense = function (id) {
 };
 
 // ==========================================
-// 4. ??? ??????? ??? ????? ??????
+// 4. ??? ???????
 // ==========================================
 document.addEventListener('DOMContentLoaded', async () => {
     const saved = await loadStateFromDB();
@@ -203,19 +219,16 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
     renderUI();
 
-    // ????? ????? ??????
     document.getElementById('themeToggle').onclick = () => {
         appState.darkMode = !appState.darkMode;
         persistAndRender();
     };
 
-    // ????? ??????
     document.getElementById('currencySelect').onchange = (e) => {
         appState.currency = e.target.value;
         persistAndRender();
     };
 
-    // ????? ??? ???????
     document.getElementById('saveIncomeBtn').onclick = () => {
         const val = parseFloat(document.getElementById('incomeInput').value);
         if (!isNaN(val) && val >= 0) {
@@ -225,7 +238,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     };
 
-    // ????? ??? ????
     document.getElementById('addExpenseBtn').onclick = () => {
         const name = document.getElementById('itemNameInput').value.trim();
         const price = parseFloat(document.getElementById('itemPriceInput').value);
@@ -242,7 +254,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         persistAndRender();
     };
 
-    // ????? ?????? ????
     document.getElementById('addQuickTagBtn').onclick = () => {
         const name = document.getElementById('itemNameInput').value.trim();
         const price = parseFloat(document.getElementById('itemPriceInput').value);
@@ -252,11 +263,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         persistAndRender();
     };
 
-    // ????? ??????? ?????? ??????
     document.getElementById('closeWeekBtn').onclick = () => {
         const totalSpent = appState.expenses.reduce((sum, item) => sum + Number(item.price), 0);
         const surplus = Math.max(0, appState.weeklyIncome - totalSpent);
         const investPct = Math.min(100, Math.max(0, parseFloat(document.getElementById('investRatioInput').value) || 0));
+        const note = document.getElementById('vaultNoteInput').value.trim();
 
         const toInvest = Math.round(surplus * (investPct / 100));
         const toSave = surplus - toInvest;
@@ -268,26 +279,34 @@ document.addEventListener('DOMContentLoaded', async () => {
             income: appState.weeklyIncome,
             spent: totalSpent,
             surplus,
-            currency: appState.currency
+            currency: appState.currency,
+            note
         });
 
         appState.weeklyIncome = 0;
         appState.expenses = [];
         appState.weekStartDate = new Date().toISOString();
+        document.getElementById('vaultNoteInput').value = '';
         persistAndRender();
     };
 
-    // ?????? ??? ?????????
-    document.querySelectorAll('.tab-btn').forEach((btn) => {
+    document.querySelectorAll('.nav-tab').forEach((btn) => {
         btn.onclick = () => {
-            document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
-            document.querySelectorAll('.tab-content').forEach((c) => c.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach((b) => b.classList.remove('active'));
+            document.querySelectorAll('.panel').forEach((p) => p.classList.remove('active'));
             btn.classList.add('active');
             document.getElementById(btn.dataset.tab).classList.add('active');
         };
     });
 
-    // ????? ???? ???????? JSON
+    document.getElementById('copyShareBtn').onclick = async () => {
+        const rating = document.getElementById('shareRating').textContent;
+        const summary = document.getElementById('shareSummaryText').textContent;
+        const text = `?? ?????? ?????????\n${rating}\n${summary}`;
+        await navigator.clipboard.writeText(text);
+        alert('?? ??? ???? ???????! ????? ???? ??????? ???????? ????.');
+    };
+
     document.getElementById('exportJsonBtn').onclick = () => {
         const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
@@ -298,10 +317,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         URL.revokeObjectURL(url);
     };
 
-    // ??????? ???? ???????? JSON
     document.getElementById('importJsonBtn').onclick = () => {
         document.getElementById('importFileInput').click();
     };
+
     document.getElementById('importFileInput').onchange = (e) => {
         const file = e.target.files[0];
         if (!file) return;
