@@ -3,162 +3,216 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <meta name="theme-color" content="#0d9488" />
+    <meta name="theme-color" content="#059669" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <title>محفظتي الأسبوعية</title>
+    <title>محفظتي الأسبوعية | تتبع المصاريف والادخار أوفلاين</title>
+
+    <!-- خط عربي عصري مع خطوط بديلة للعمل 100% أوفلاين -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="manifest" href="./manifest.json" />
     <link rel="icon" type="image/svg+xml" href="./icon.svg" />
     <link rel="apple-touch-icon" href="./icon.svg" />
     <style>
         :root {
-            --bg: #f1f5f9;
-            --surface: #ffffff;
-            --surface-2: #f8fafc;
-            --text: #0f172a;
+            --bg-body: #f1f5f9;
+            --bg-card: #ffffff;
+            --bg-muted: #f8fafc;
+            --bg-input: #f8fafc;
+            --text-main: #0f172a;
+            --text-secondary: #475569;
             --text-muted: #64748b;
-            --border: #e2e8f0;
-            --primary: #0d9488;
-            --primary-dark: #0f766e;
-            --primary-soft: rgba(13, 148, 136, 0.12);
-            --accent: #6366f1;
-            --danger: #ef4444;
-            --danger-soft: rgba(239, 68, 68, 0.12);
-            --warning: #f59e0b;
-            --warning-soft: rgba(245, 158, 11, 0.14);
-            --success: #10b981;
-            --success-soft: rgba(16, 185, 129, 0.14);
-            --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -6px rgba(15, 23, 42, 0.04);
+            --border-color: #e2e8f0;
+            --primary: #059669;
+            --primary-dark: #047857;
+            --primary-light: #d1fae5;
+            --primary-text: #065f46;
+            --accent-invest: #2563eb;
+            --accent-invest-light: #dbeafe;
+            --warning: #d97706;
+            --warning-light: #fef3c7;
+            --danger: #dc2626;
+            --danger-light: #fee2e2;
+            --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.1);
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --radius-sm: 10px;
+            --font-family: 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, Arial, sans-serif;
         }
 
-        body.dark {
-            --bg: #0b1120;
-            --surface: #151f32;
-            --surface-2: #1e293b;
-            --text: #f8fafc;
+        html.dark, body.dark {
+            --bg-body: #090d16;
+            --bg-card: #131b2e;
+            --bg-muted: #1b253b;
+            --bg-input: #0f1626;
+            --text-main: #f8fafc;
+            --text-secondary: #cbd5e1;
             --text-muted: #94a3b8;
-            --border: #283548;
-            --primary: #14b8a6;
-            --primary-dark: #0d9488;
-            --primary-soft: rgba(20, 184, 166, 0.15);
-            --accent: #818cf8;
-            --danger: #f87171;
-            --danger-soft: rgba(248, 113, 113, 0.15);
-            --warning: #fbbf24;
-            --warning-soft: rgba(251, 191, 36, 0.15);
-            --success: #34d399;
-            --success-soft: rgba(52, 211, 153, 0.15);
-            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+            --border-color: #29354d;
+            --primary: #10b981;
+            --primary-dark: #059669;
+            --primary-light: rgba(16, 185, 129, 0.16);
+            --primary-text: #6ee7b7;
+            --accent-invest: #3b82f6;
+            --accent-invest-light: rgba(59, 130, 246, 0.18);
+            --warning: #f59e0b;
+            --warning-light: rgba(245, 158, 11, 0.16);
+            --danger: #ef4444;
+            --danger-light: rgba(239, 68, 68, 0.16);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+            --shadow-md: 0 12px 28px -5px rgba(0, 0, 0, 0.5);
         }
 
         * {
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, system-ui, -apple-system, sans-serif;
+            margin: 0;
+            padding: 0;
             -webkit-tap-highlight-color: transparent;
         }
 
         body {
-            margin: 0;
-            background: var(--bg);
-            color: var(--text);
-            transition: background 0.3s ease, color 0.3s ease;
-            padding-bottom: 50px;
+            font-family: var(--font-family);
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.55;
+            min-height: 100vh;
+            padding-bottom: 92px;
+            transition: background-color 0.25s ease, color 0.25s ease;
         }
 
-        .app-shell {
-            max-width: 500px;
+        .app-container {
+            max-width: 560px;
             margin: 0 auto;
-            padding: 16px;
+            padding: 14px 16px 24px;
         }
 
-        /* Top Bar */
+        /* الترويسة العلوية */
         .topbar {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            margin-bottom: 18px;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 16px;
         }
 
-        .logo-wrap {
+        .brand {
             display: flex;
             align-items: center;
             gap: 10px;
         }
 
-        .logo-badge {
-            width: 40px;
-            height: 40px;
-            border-radius: 12px;
-            background: linear-gradient(135deg, #14b8a6, #0f766e);
-            display: grid;
-            place-items: center;
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #059669, #10b981);
             color: #fff;
-            font-size: 1.25rem;
-            box-shadow: 0 4px 12px rgba(13, 148, 136, 0.35);
-        }
-
-        .logo-text h1 {
-            margin: 0;
-            font-size: 1.1rem;
-            font-weight: 800;
-        }
-
-        .logo-text span {
-            font-size: 0.75rem;
-            color: var(--success);
-            font-weight: 600;
             display: flex;
             align-items: center;
-            gap: 4px;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+            flex-shrink: 0;
+        }
+
+        .brand h1 {
+            font-size: 1.12rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .offline-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--primary-text);
+            background: var(--primary-light);
+            padding: 2px 8px;
+            border-radius: 999px;
+            margin-top: 2px;
+        }
+
+        .offline-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.45;
+                transform: scale(0.85);
+            }
         }
 
         .topbar-actions {
             display: flex;
-            gap: 8px;
             align-items: center;
+            gap: 6px;
         }
 
-        .pill-select, .icon-btn {
-            background: var(--surface);
-            color: var(--text);
-            border: 1px solid var(--border);
+        .currency-header-select {
+            height: 38px;
+            padding: 0 10px;
             border-radius: 12px;
-            height: 40px;
-            font-weight: 700;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 800;
             cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .pill-select {
-            padding: 0 12px;
-            font-size: 0.9rem;
+            outline: none;
         }
 
         .icon-btn {
-            width: 40px;
-            display: grid;
-            place-items: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-main);
             font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.15s ease, background-color 0.2s, border-color 0.2s;
         }
 
-            .icon-btn:active, .btn:active {
-                transform: scale(0.96);
+            .icon-btn:hover {
+                border-color: var(--primary);
             }
 
-        /* Hero Card */
+            .icon-btn:active {
+                transform: scale(0.92);
+            }
+
+        /* بطاقة الملخص الأسبوعي الرئيسية */
         .hero-card {
-            background: linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #14b8a6 100%);
-            border-radius: 22px;
-            padding: 20px;
+            background: linear-gradient(145deg, #064e3b 0%, #059669 55%, #0d9488 100%);
             color: #ffffff;
-            box-shadow: 0 14px 30px -8px rgba(13, 148, 136, 0.45);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: 0 12px 28px -6px rgba(5, 150, 105, 0.38);
             margin-bottom: 14px;
             position: relative;
             overflow: hidden;
         }
 
-            .hero-card::after {
-                content: '';
+            .hero-card::before {
+                content: "";
                 position: absolute;
                 top: -40px;
                 left: -40px;
@@ -173,136 +227,432 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 0.85rem;
-            opacity: 0.92;
+            margin-bottom: 10px;
+            gap: 8px;
         }
 
-        .hero-badge {
-            background: rgba(255, 255, 255, 0.18);
-            padding: 4px 10px;
-            border-radius: 20px;
+        .week-pill {
+            background: rgba(255, 255, 255, 0.16);
+            padding: 4px 11px;
+            border-radius: 999px;
             font-size: 0.78rem;
             font-weight: 700;
         }
 
-        .hero-balance {
-            font-size: 2.15rem;
-            font-weight: 900;
-            margin: 10px 0 6px;
+        .edit-income-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: #fff;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: background 0.2s;
+        }
+
+            .edit-income-btn:hover {
+                background: rgba(255, 255, 255, 0.3);
+            }
+
+        .balance-label {
+            font-size: 0.85rem;
+            opacity: 0.92;
+            font-weight: 600;
+        }
+
+        .balance-amount {
+            font-size: 2.1rem;
+            font-weight: 800;
             letter-spacing: -0.5px;
+            margin: 2px 0 10px;
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 6px;
         }
 
-        .progress-track {
-            width: 100%;
-            height: 8px;
-            background: rgba(0, 0, 0, 0.22);
-            border-radius: 99px;
-            overflow: hidden;
-            margin: 12px 0;
+            .balance-amount.status-warning {
+                color: #fde68a;
+            }
+
+            .balance-amount.status-danger {
+                color: #fecaca;
+            }
+
+        .currency-tag {
+            font-size: 1.1rem;
+            font-weight: 700;
+            opacity: 0.92;
         }
 
-        .progress-fill {
-            height: 100%;
-            background: #ffffff;
-            border-radius: 99px;
-            transition: width 0.35s ease;
-        }
-
-        .hero-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            background: rgba(0, 0, 0, 0.14);
-            padding: 10px 12px;
-            border-radius: 14px;
+        .daily-control-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: rgba(0, 0, 0, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 8px 12px;
+            border-radius: 12px;
             font-size: 0.82rem;
+            margin-bottom: 12px;
         }
 
-            .hero-grid div span {
-                display: block;
-                opacity: 0.82;
-                font-size: 0.74rem;
+        .days-adjust-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: #fff;
+            padding: 2px 8px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .progress-wrap {
+            margin-bottom: 14px;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 10px;
+            background: rgba(0, 0, 0, 0.22);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: #a7f3d0;
+            border-radius: 999px;
+            transition: width 0.35s ease, background-color 0.3s;
+        }
+
+            .progress-bar-fill.warn {
+                background: #fbbf24;
             }
 
-            .hero-grid div strong {
-                font-size: 0.95rem;
+            .progress-bar-fill.danger {
+                background: #f87171;
             }
 
-        /* Smart Daily Cap Banner */
-        .smart-banner {
-            border-radius: 16px;
-            padding: 12px 14px;
-            margin-bottom: 16px;
+        .progress-meta {
             display: flex;
             justify-content: space-between;
+            font-size: 0.76rem;
+            margin-top: 5px;
+            opacity: 0.92;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            background: rgba(0, 0, 0, 0.16);
+            border-radius: 14px;
+            padding: 10px;
+        }
+
+        .hero-stat-item {
+            text-align: center;
+        }
+
+            .hero-stat-item span {
+                display: block;
+                font-size: 0.7rem;
+                opacity: 0.85;
+            }
+
+            .hero-stat-item strong {
+                font-size: 0.92rem;
+                font-weight: 800;
+            }
+
+        /* شريط تنبيه السقف اليومي الذكي */
+        .smart-alert {
+            border-radius: var(--radius-md);
+            padding: 11px 14px;
+            margin-bottom: 14px;
+            font-size: 0.83rem;
+            font-weight: 700;
+            display: flex;
             align-items: center;
+            justify-content: space-between;
             gap: 10px;
-            font-size: 0.85rem;
-            font-weight: 600;
             border: 1px solid transparent;
         }
 
-            .smart-banner.ok {
-                background: var(--success-soft);
-                color: var(--success);
-                border-color: rgba(16,185,129,0.25);
+            .smart-alert.safe {
+                background: var(--primary-light);
+                color: var(--primary-text);
+                border-color: rgba(16, 185, 129, 0.3);
             }
 
-            .smart-banner.warn {
-                background: var(--warning-soft);
+            .smart-alert.warn {
+                background: var(--warning-light);
                 color: var(--warning);
-                border-color: rgba(245,158,11,0.25);
+                border-color: rgba(245, 158, 11, 0.35);
             }
 
-            .smart-banner.over {
-                background: var(--danger-soft);
+            .smart-alert.danger {
+                background: var(--danger-light);
                 color: var(--danger);
-                border-color: rgba(239,68,68,0.25);
+                border-color: rgba(239, 68, 68, 0.35);
             }
 
-        /* Segmented Tabs */
-        .nav-tabs {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            background: var(--surface);
-            padding: 5px;
-            border-radius: 16px;
-            border: 1px solid var(--border);
-            margin-bottom: 16px;
-            box-shadow: var(--shadow);
+        /* البطاقات العامة */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 14px;
+            transition: background-color 0.25s, border-color 0.25s;
         }
 
-        .nav-tab {
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            gap: 8px;
+        }
+
+        .card-title {
+            font-size: 0.98rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* أزرار المصاريف المتكررة السريعة القابلة للتخصيص */
+        .quick-chips-wrap {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+            scrollbar-width: none;
+        }
+
+            .quick-chips-wrap::-webkit-scrollbar {
+                display: none;
+            }
+
+        .quick-chip-item {
+            display: inline-flex;
+            align-items: center;
+            background: var(--bg-muted);
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+            padding: 4px 10px;
+            gap: 5px;
+            white-space: nowrap;
+            transition: all 0.15s;
+        }
+
+            .quick-chip-item:hover {
+                border-color: var(--primary);
+                background: var(--primary-light);
+            }
+
+        .chip-trigger {
+            border: none;
+            background: transparent;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .chip-price-badge {
+            font-size: 0.72rem;
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .chip-del {
             border: none;
             background: transparent;
             color: var(--text-muted);
-            padding: 10px 6px;
-            border-radius: 12px;
-            font-weight: 700;
-            font-size: 0.84rem;
+            font-size: 0.75rem;
             cursor: pointer;
-            transition: 0.2s;
+            padding: 0 2px;
         }
 
-            .nav-tab.active {
-                background: var(--primary);
-                color: #ffffff;
-                box-shadow: 0 4px 10px rgba(13, 148, 136, 0.3);
+            .chip-del:hover {
+                color: var(--danger);
             }
 
-        .panel {
-            display: none;
-            animation: fadeIn 0.22s ease;
+        .add-chip-btn {
+            background: var(--primary-light);
+            color: var(--primary-text);
+            border: 1px dashed var(--primary);
+            padding: 5px 11px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 800;
+            white-space: nowrap;
+            cursor: pointer;
         }
 
-            .panel.active {
-                display: block;
+        /* الحقول والأزرار */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1.45fr 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+            .input-group label {
+                font-size: 0.76rem;
+                font-weight: 700;
+                color: var(--text-secondary);
             }
 
-        @keyframes fadeIn {
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            border: 1.5px solid var(--border-color);
+            background: var(--bg-input);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.92rem;
+            font-weight: 600;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+            .form-input:focus, .form-select:focus, .form-textarea:focus {
+                border-color: var(--primary);
+                box-shadow: 0 0 0 3px var(--primary-light);
+            }
+
+        .category-pills {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .cat-btn {
+            padding: 7px 6px;
+            border-radius: var(--radius-sm);
+            border: 1.5px solid var(--border-color);
+            background: var(--bg-muted);
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            transition: all 0.15s;
+        }
+
+            .cat-btn.active {
+                background: var(--primary-light);
+                border-color: var(--primary);
+                color: var(--primary-text);
+            }
+
+        .btn-primary {
+            width: 100%;
+            padding: 12px 16px;
+            border: none;
+            border-radius: var(--radius-md);
+            background: linear-gradient(135deg, #059669, #10b981);
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.96rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 6px 16px rgba(5, 150, 105, 0.26);
+            transition: transform 0.15s;
+        }
+
+            .btn-primary:active {
+                transform: scale(0.98);
+            }
+
+        .btn-secondary {
+            padding: 9px 13px;
+            border-radius: var(--radius-sm);
+            border: 1.5px solid var(--border-color);
+            background: var(--bg-muted);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.15s;
+        }
+
+            .btn-secondary:hover {
+                border-color: var(--primary);
+            }
+
+        /* قائمة المشتريات */
+        .filter-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .purchase-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .purchase-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: var(--radius-md);
+            background: var(--bg-muted);
+            border: 1px solid var(--border-color);
+            animation: slideIn 0.2s ease;
+        }
+
+        @keyframes slideIn {
             from {
                 opacity: 0;
-                transform: translateY(4px);
+                transform: translateY(-5px);
             }
 
             to {
@@ -311,400 +661,837 @@
             }
         }
 
-        /* Cards */
-        .card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 16px;
-            margin-bottom: 14px;
-            box-shadow: var(--shadow);
-        }
-
-        .card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 12px;
-        }
-
-        .card-title {
-            margin: 0;
-            font-size: 0.96rem;
-            font-weight: 800;
-        }
-
-        /* Inputs & Buttons */
-        .input-group {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 10px;
-        }
-
-        .field {
-            width: 100%;
-            background: var(--surface-2);
-            border: 1px solid var(--border);
-            color: var(--text);
-            border-radius: 12px;
-            padding: 11px 13px;
-            font-size: 0.94rem;
-            outline: none;
-            transition: border-color 0.2s;
-        }
-
-            .field:focus {
-                border-color: var(--primary);
-            }
-
-        .btn {
-            border: none;
-            border-radius: 12px;
-            padding: 11px 16px;
-            font-weight: 700;
-            font-size: 0.9rem;
-            cursor: pointer;
-            transition: 0.2s;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-        }
-
-        .btn-primary {
-            background: var(--primary);
-            color: #fff;
-            box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
-        }
-
-            .btn-primary:hover {
-                background: var(--primary-dark);
-            }
-
-        .btn-soft {
-            background: var(--primary-soft);
-            color: var(--primary);
-        }
-
-        .btn-ghost {
-            background: var(--surface-2);
-            color: var(--text);
-            border: 1px solid var(--border);
-        }
-
-        /* Quick Tags */
-        .chips-wrap {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 7px;
-            margin-bottom: 12px;
-        }
-
-        .chip {
-            background: var(--surface-2);
-            border: 1px solid var(--border);
-            color: var(--text);
-            padding: 6px 11px;
-            border-radius: 99px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            transition: 0.15s;
-        }
-
-            .chip:hover {
-                border-color: var(--primary);
-                background: var(--primary-soft);
-            }
-
-        /* Expense Rows */
-        .tx-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 11px 0;
-            border-bottom: 1px solid var(--border);
-        }
-
-            .tx-item:last-child {
-                border-bottom: none;
-                padding-bottom: 0;
-            }
-
-        .tx-info {
+        .item-left {
             display: flex;
             align-items: center;
             gap: 10px;
+            min-width: 0;
         }
 
-        .tx-icon {
+        .item-icon {
             width: 38px;
             height: 38px;
-            border-radius: 12px;
-            background: var(--surface-2);
-            display: grid;
-            place-items: center;
-            font-size: 1.05rem;
+            border-radius: 11px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
         }
 
-        .tx-name {
+        .item-info {
+            min-width: 0;
+        }
+
+        .item-name {
             font-weight: 700;
-            font-size: 0.93rem;
+            font-size: 0.92rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
-        .tx-date {
-            font-size: 0.75rem;
+        .item-meta {
+            font-size: 0.72rem;
             color: var(--text-muted);
         }
 
-        .tx-right {
+        .item-right {
             display: flex;
             align-items: center;
             gap: 8px;
+            flex-shrink: 0;
         }
 
-        .tx-amount {
+        .item-price {
             font-weight: 800;
-            color: var(--danger);
             font-size: 0.94rem;
+            color: var(--danger);
         }
 
-        .del-btn {
-            width: 28px;
-            height: 28px;
+        .delete-btn {
+            width: 30px;
+            height: 30px;
             border-radius: 8px;
             border: none;
-            background: var(--danger-soft);
+            background: var(--danger-light);
             color: var(--danger);
             cursor: pointer;
-            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        /* Vault Boxes */
+        .empty-state {
+            text-align: center;
+            padding: 24px 12px;
+            color: var(--text-muted);
+        }
+
+        /* الادخار والاستثمار */
         .vault-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 10px;
+            margin-bottom: 14px;
         }
 
-        .vault-box {
-            background: var(--surface-2);
-            border: 1px solid var(--border);
-            border-radius: 16px;
+        .vault-card {
+            border-radius: var(--radius-lg);
             padding: 14px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            box-shadow: var(--shadow-sm);
         }
 
-            .vault-box span {
-                font-size: 0.78rem;
-                color: var(--text-muted);
-                display: block;
-                margin-bottom: 4px;
+            .vault-card.savings {
+                border-top: 4px solid var(--primary);
             }
 
-            .vault-box strong {
-                font-size: 1.05rem;
-                font-weight: 800;
-                color: var(--primary);
+            .vault-card.invest {
+                border-top: 4px solid var(--accent-invest);
             }
 
-        /* Share Card */
-        .share-preview {
-            background: linear-gradient(135deg, #1e293b, #0f172a);
+        .vault-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+        }
+
+        .vault-value {
+            font-size: 1.32rem;
+            font-weight: 800;
+            margin: 4px 0;
+        }
+
+        .vault-card.savings .vault-value {
+            color: var(--primary);
+        }
+
+        .vault-card.invest .vault-value {
+            color: var(--accent-invest);
+        }
+
+        .range-slider {
+            width: 100%;
+            accent-color: var(--primary);
+            margin: 8px 0;
+            cursor: pointer;
+        }
+
+        /* أهداف الادخار */
+        .goal-item {
+            background: var(--bg-muted);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            margin-bottom: 8px;
+        }
+
+        /* بطاقة المشاركة */
+        .share-preview-card {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #064e3b 100%);
             color: #fff;
-            border-radius: 18px;
+            border-radius: var(--radius-lg);
             padding: 18px;
-            margin-bottom: 12px;
-            border: 1px solid #334155;
+            margin: 12px 0;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: var(--shadow-md);
         }
 
-        .share-score {
+        .share-badge {
             display: inline-block;
-            background: rgba(16, 185, 129, 0.2);
-            color: #34d399;
-            padding: 4px 10px;
-            border-radius: 99px;
-            font-size: 0.78rem;
+            background: rgba(16, 185, 129, 0.25);
+            color: #6ee7b7;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.72rem;
             font-weight: 700;
             margin-bottom: 8px;
         }
 
-        .empty-msg {
-            text-align: center;
+        .share-metrics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .share-metric-box {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 9px 11px;
+            border-radius: 12px;
+        }
+
+            .share-metric-box span {
+                display: block;
+                font-size: 0.72rem;
+                color: #cbd5e1;
+            }
+
+            .share-metric-box strong {
+                font-size: 1.05rem;
+                font-weight: 800;
+                color: #fff;
+            }
+
+        /* التنقل السفلي */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--bg-card);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: center;
+            z-index: 50;
+            padding: 6px 12px calc(6px + env(safe-area-inset-bottom));
+        }
+
+        .bottom-nav-inner {
+            max-width: 560px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+        }
+
+        .nav-item {
+            border: none;
+            background: transparent;
             color: var(--text-muted);
-            font-size: 0.85rem;
-            padding: 16px 0;
+            font-family: inherit;
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 7px 4px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            transition: all 0.15s;
+        }
+
+            .nav-item.active {
+                color: var(--primary);
+                background: var(--primary-light);
+            }
+
+        /* النوافذ المنبثقة */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(9, 13, 22, 0.65);
+            backdrop-filter: blur(3px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 100;
+        }
+
+            .modal-backdrop.open {
+                display: flex;
+            }
+
+        .modal-box {
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            width: 100%;
+            max-width: 430px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-md);
+            animation: popIn 0.2s ease;
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* إشعار Toast */
+        .toast {
+            position: fixed;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: #0f172a;
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 999px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.3s ease;
+            max-width: 92vw;
+        }
+
+            .toast.show {
+                transform: translateX(-50%) translateY(0);
+            }
+
+        .toast-undo {
+            background: #10b981;
+            color: #fff;
+            border: none;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 0.76rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .tab-section {
+            display: none;
+        }
+
+            .tab-section.active {
+                display: block;
+            }
+
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 0.86rem;
+            font-weight: 700;
         }
     </style>
 </head>
 <body>
-    <div class="app-shell">
-        <!-- Top Header -->
+
+    <!-- إشعار تفاعلي -->
+    <div id="toast" class="toast" role="status">
+        <span id="toastText">تم الحفظ</span>
+        <button id="toastUndoBtn" class="toast-undo" style="display:none;">تراجع</button>
+    </div>
+
+    <div class="app-container">
+        <!-- الترويسة العلوية -->
         <header class="topbar">
-            <div class="logo-wrap">
-                <div class="logo-badge">💳</div>
-                <div class="logo-text">
+            <div class="brand">
+                <div class="brand-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4" />
+                        <path d="M3 5v14a2 2 0 0 0 2 2h16v-5" />
+                        <path d="M18 12a2 2 0 0 0 0 4h4v-4Z" />
+                    </svg>
+                </div>
+                <div>
                     <h1>محفظتي الأسبوعية</h1>
-                    <span>● يعمل أوفلاين بالكامل</span>
+                    <div class="offline-badge">
+                        <span class="offline-dot"></span>
+                        <span>أوفلاين • محفوظ محلياً</span>
+                    </div>
                 </div>
             </div>
+
             <div class="topbar-actions">
-                <select id="currencySelect" class="pill-select" aria-label="العملة">
+                <select id="headerCurrencySelect" class="currency-header-select" title="تغيير العملة">
                     <option value="ل.س">ل.س</option>
                     <option value="₺">₺</option>
                     <option value="$">$</option>
                 </select>
-                <button id="themeToggle" class="icon-btn" title="تبديل المظهر">🌙</button>
+                <button id="themeToggleBtn" class="icon-btn" title="تبديل الوضع الليلي/النهاري" aria-label="تبديل الوضع الليلي">
+                    🌙
+                </button>
+                <button id="helpInstallBtn" class="icon-btn" title="تثبيت التطبيق أوفلاين" aria-label="تثبيت التطبيق">
+                    📲
+                </button>
             </div>
         </header>
 
-        <!-- Hero Balance Card -->
-        <section class="hero-card">
-            <div class="hero-top">
-                <span>الرصيد المتاح للأسبوع</span>
-                <span class="hero-badge" id="savingRateBadge">التوفير: 0%</span>
-            </div>
-            <div class="hero-balance" id="remainingBalance">0 ل.س</div>
-            <div class="progress-track">
-                <div class="progress-fill" id="budgetProgressBar" style="width: 100%;"></div>
-            </div>
-            <div class="hero-grid">
-                <div>
-                    <span>دخل الأسبوع</span>
-                    <strong id="displayIncome">0 ل.س</strong>
+        <!-- ========================================== -->
+        <!-- التبويب الأول: الأسبوع الحالي              -->
+        <!-- ========================================== -->
+        <main id="tab-home" class="tab-section active">
+            <!-- بطاقة الميزانية الأسبوعية -->
+            <section class="hero-card">
+                <div class="hero-top">
+                    <span class="week-pill" id="weekLabel">📅 الأسبوع الحالي</span>
+                    <button id="openIncomeModalBtn" class="edit-income-btn">
+                        ✏️ دخل الأسبوع
+                    </button>
                 </div>
-                <div>
-                    <span>إجمالي المصاريف</span>
-                    <strong id="displaySpent">0 ل.س</strong>
+
+                <div class="balance-label">المتبقي من دخل الأسبوع (الفائض الحالي)</div>
+                <div class="balance-amount" id="remainingDisplay">
+                    <span id="remainingValue">1,500,000</span>
+                    <span class="currency-tag" id="currencyLabel">ل.س</span>
+                </div>
+
+                <!-- مؤشر المسموح صرفه يومياً مع إمكانية تعديل الأيام المتبقية -->
+                <div class="daily-control-row">
+                    <div>
+                        <span>⏳ السقف اليومي المسموح: </span>
+                        <strong id="dailyAllowanceValue">214,286 ل.س</strong>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:5px;">
+                        <span id="remainingDaysLabel" style="font-size:0.75rem;">(7 أيام)</span>
+                        <button type="button" id="adjustDaysBtn" class="days-adjust-btn" title="تعديل عدد الأيام المتبقية">تعديل الأيام</button>
+                    </div>
+                </div>
+
+                <div class="progress-wrap">
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" id="spentProgressBar" style="width: 0%;"></div>
+                    </div>
+                    <div class="progress-meta">
+                        <span id="spentPercentText">المستهلك: 0%</span>
+                        <span id="savingsRateText">نسبة التوفير: 100%</span>
+                    </div>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="hero-stat-item">
+                        <span>دخل الأسبوع</span>
+                        <strong id="weeklyIncomeStat">1,500,000 ل.س</strong>
+                    </div>
+                    <div class="hero-stat-item">
+                        <span>مصاريف اليوم</span>
+                        <strong id="todaySpentStat">0 ل.س</strong>
+                    </div>
+                    <div class="hero-stat-item">
+                        <span>إجمالي الأسبوع</span>
+                        <strong id="totalSpentStat">0 ل.س</strong>
+                    </div>
+                </div>
+            </section>
+
+            <!-- تنبيه السقف اليومي الذكي -->
+            <div id="smartDailyAlert" class="smart-alert safe">
+                <span id="smartAlertText">✅ وضعك ممتاز اليوم! مصاريفك ضمن السقف اليومي المسموح.</span>
+            </div>
+
+            <!-- نموذج تسجيل شراء سريع + أزرار المصاريف المتكررة السريعة -->
+            <section class="card">
+                <div class="card-header">
+                    <h2 class="card-title">🛒 سجّل مشترياتك الآن</h2>
+                    <button type="button" id="openQuickTagModalBtn" class="add-chip-btn">+ إضافة اختصار</button>
+                </div>
+
+                <!-- شريط أزرار المصاريف المتكررة السريعة القابلة للتخصيص -->
+                <div class="quick-chips-wrap" id="quickChipsContainer" aria-label="اختصارات سريعة"></div>
+
+                <form id="purchaseForm" autocomplete="off">
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="itemNameInput">اسم الغرض</label>
+                            <input type="text" id="itemNameInput" class="form-input" placeholder="مثال: قهوة، خبز، مواصلات..." required />
+                        </div>
+                        <div class="input-group">
+                            <label for="itemPriceInput">السعر (<span class="curr-inline">ل.س</span>)</label>
+                            <input type="number" id="itemPriceInput" class="form-input" placeholder="0" step="any" min="0.01" inputmode="decimal" required />
+                        </div>
+                    </div>
+
+                    <div class="category-pills" id="categorySelector">
+                        <button type="button" class="cat-btn active" data-cat="food">🍔 طعام</button>
+                        <button type="button" class="cat-btn" data-cat="transport">🚌 مواصلات</button>
+                        <button type="button" class="cat-btn" data-cat="shopping">👕 تسوق</button>
+                        <button type="button" class="cat-btn" data-cat="bills">🧾 فواتير</button>
+                        <button type="button" class="cat-btn" data-cat="fun">🎮 ترفيه</button>
+                        <button type="button" class="cat-btn" data-cat="other">📦 أخرى</button>
+                    </div>
+
+                    <button type="submit" class="btn-primary">
+                        <span>➕ إضافة وخصم السعر فوراً</span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- قائمة مشتريات الأسبوع الحالي -->
+            <section class="card">
+                <div class="card-header">
+                    <h2 class="card-title">📋 مشتريات الأسبوع (<span id="itemsCountBadge">0</span>)</h2>
+                    <button type="button" id="openCloseWeekModalBtn" class="btn-secondary" style="font-size:0.76rem; padding:6px 10px; border-color:var(--primary); color:var(--primary);">
+                        🏁 إنهاء الأسبوع وترحيل الفائض
+                    </button>
+                </div>
+
+                <div class="filter-row">
+                    <input type="text" id="searchInput" class="form-input" placeholder="🔍 ابحث باسم الغرض..." style="padding:8px 10px; font-size:0.84rem;" />
+                    <select id="filterCategorySelect" class="form-select" style="width:auto; padding:8px 10px; font-size:0.8rem;">
+                        <option value="all">الكل</option>
+                        <option value="food">🍔 طعام</option>
+                        <option value="transport">🚌 مواصلات</option>
+                        <option value="shopping">👕 تسوق</option>
+                        <option value="bills">🧾 فواتير</option>
+                        <option value="fun">🎮 ترفيه</option>
+                        <option value="other">📦 أخرى</option>
+                    </select>
+                </div>
+
+                <div id="purchaseList" class="purchase-list"></div>
+            </section>
+        </main>
+
+        <!-- ========================================== -->
+        <!-- التبويب الثاني: الادخار والاستثمار          -->
+        <!-- ========================================== -->
+        <section id="tab-vault" class="tab-section">
+            <div class="vault-grid">
+                <div class="vault-card savings">
+                    <div class="vault-label">🏦 صندوق الادخار</div>
+                    <div class="vault-value"><span id="totalSavingsDisplay">0</span> <small class="curr-inline">ل.س</small></div>
+                    <div style="font-size:0.74rem; color:var(--text-muted);">أمان مالي وطوارئ</div>
+                </div>
+                <div class="vault-card invest">
+                    <div class="vault-label">📈 محفظة الاستثمار</div>
+                    <div class="vault-value"><span id="totalInvestDisplay">0</span> <small class="curr-inline">ل.س</small></div>
+                    <div style="font-size:0.74rem; color:var(--text-muted);">نمو وحفظ قيمة المال</div>
+                </div>
+            </div>
+
+            <!-- حركة يدوية في الادخار أو الاستثمار -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">💳 إيداع أو سحب يدوي</h2>
+                </div>
+                <form id="vaultManualForm">
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="vaultTargetSelect">الوجهة</label>
+                            <select id="vaultTargetSelect" class="form-select">
+                                <option value="savings">🏦 صندوق الادخار</option>
+                                <option value="invest">📈 محفظة الاستثمار</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="vaultActionSelect">نوع العملية</label>
+                            <select id="vaultActionSelect" class="form-select">
+                                <option value="add">➕ إيداع / أرباح</option>
+                                <option value="withdraw">➖ سحب</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-grid" style="grid-template-columns: 1fr 1.3fr;">
+                        <div class="input-group">
+                            <label for="vaultAmountInput">المبلغ (<span class="curr-inline">ل.س</span>)</label>
+                            <input type="number" id="vaultAmountInput" class="form-input" placeholder="0" step="any" min="0.01" inputmode="decimal" required />
+                        </div>
+                        <div class="input-group">
+                            <label for="vaultNoteInput">ملاحظة</label>
+                            <input type="text" id="vaultNoteInput" class="form-input" placeholder="مثال: ادخار إضافي..." />
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-secondary" style="width:100%; justify-content:center;">تنفيذ العملية</button>
+                </form>
+            </div>
+
+            <!-- أهداف الادخار المرئية -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">🎯 أهداف الادخار المرئية</h2>
+                    <button type="button" id="openGoalModalBtn" class="add-chip-btn">+ هدف جديد</button>
+                </div>
+                <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;">
+                    يُحسب التقدم تلقائياً بناءً على إجمالي رصيد صندوق الادخار والاستثمار (<strong id="combinedVaultText">0</strong>).
+                </p>
+                <div id="goalsListContainer"></div>
+            </div>
+
+            <!-- حاسبة حفظ القيمة السريعة (أوفلاين) -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">🛡️ حاسبة حفظ القيمة (دولار / ذهب)</h2>
+                </div>
+                <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;">
+                    أدخل سعر الصرف أو سعر غرام الذهب الحالي بعملتك لمعرفة ما تعادله مدخراتك:
+                </p>
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label for="exchangeRateInput">سعر صرف 1$ أو 1غ ذهب (<span class="curr-inline">ل.س</span>)</label>
+                        <input type="number" id="exchangeRateInput" class="form-input" placeholder="مثال: 15000" step="any" min="0.01" inputmode="decimal" />
+                    </div>
+                    <div class="input-group">
+                        <label>القيمة المعادلة لمدخراتك</label>
+                        <div id="convertedValueOutput" style="padding:10px 12px; border-radius:10px; background:var(--primary-light); color:var(--primary-text); font-weight:800; font-size:0.95rem;">
+                            0.00 وحدة
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Smart Daily Cap Alert -->
-        <div id="dailyCapBanner" class="smart-banner ok">
-            <div>
-                <div>🎯 السقف اليومي المقترح: <strong id="dailyAllowance">0</strong></div>
-                <div style="font-size:0.75rem; opacity:0.85;" id="dailyCapHint">التزام ممتاز بالميزانية</div>
-            </div>
-            <div style="text-align:left;">
-                <span style="font-size:0.74rem; display:block; opacity:0.85;">صرف اليوم</span>
-                <strong id="todaySpentLabel">0</strong>
-            </div>
-        </div>
-
-        <!-- Navigation Tabs -->
-        <nav class="nav-tabs">
-            <button class="nav-tab active" data-tab="panel-week">🛒 الأسبوع</button>
-            <button class="nav-tab" data-tab="panel-vault">🏦 الادخار</button>
-            <button class="nav-tab" data-tab="panel-share">🏆 السجل والمشاركة</button>
-        </nav>
-
-        <!-- PANEL 1: CURRENT WEEK -->
-        <div id="panel-week" class="panel active">
+        <!-- ========================================== -->
+        <!-- التبويب الثالث: السجل والمشاركة والنسخ     -->
+        <!-- ========================================== -->
+        <section id="tab-share" class="tab-section">
+            <!-- بطاقة مشاركة الإنجاز مع الأصدقاء -->
             <div class="card">
                 <div class="card-header">
-                    <h2 class="card-title">💰 دخل بداية الأسبوع</h2>
+                    <h2 class="card-title">🤝 بطاقة الإنجاز للمشاركة مع الأصدقاء</h2>
                 </div>
-                <div class="input-group" style="margin-bottom:0;">
-                    <input type="number" id="incomeInput" class="field" placeholder="أدخل مبلغ الدخل الأسبوعي..." />
-                    <button id="saveIncomeBtn" class="btn btn-primary">حفظ</button>
-                </div>
-            </div>
 
-            <div class="card">
-                <div class="card-header">
-                    <h2 class="card-title">⚡ تسجيل غرض اشتريته</h2>
-                    <span style="font-size:0.74rem; color:var(--text-muted);">اضغط مطولاً لحذف اختصار</span>
+                <div class="toggle-row">
+                    <span>🔒 إخفاء المبالغ الحقيقية (إظهار النسب فقط)</span>
+                    <input type="checkbox" id="privacyToggle" checked style="width:18px; height:18px; accent-color:var(--primary); cursor:pointer;" />
                 </div>
-                <div class="chips-wrap" id="quickTagsContainer"></div>
-                <div class="input-group">
-                    <input type="text" id="itemNameInput" class="field" placeholder="اسم الغرض (قهوة، غداء...)" style="flex:1.4;" />
-                    <input type="number" id="itemPriceInput" class="field" placeholder="السعر" style="flex:1;" />
-                </div>
-                <div class="input-group" style="margin-bottom:0;">
-                    <button id="addExpenseBtn" class="btn btn-primary" style="flex:2;">✓ خصم وحفظ الغرض</button>
-                    <button id="addQuickTagBtn" class="btn btn-soft" style="flex:1;">+ اختصار</button>
-                </div>
-            </div>
 
-            <div class="card">
-                <div class="card-header">
-                    <h2 class="card-title">🧾 سجل مشتريات الأسبوع</h2>
-                    <span class="hero-badge" style="background:var(--primary-soft); color:var(--primary);" id="itemsCount">0 غرض</span>
-                </div>
-                <div id="expensesList"></div>
-            </div>
-        </div>
+                <div class="share-preview-card">
+                    <div class="share-badge">🏆 تحدي التوفير الأسبوعي • محفظتي</div>
+                    <h3 style="font-size:1.1rem; font-weight:800; margin-bottom:4px;">أسبوع مالي منضبط وناجح!</h3>
+                    <p style="font-size:0.8rem; color:#cbd5e1;" id="shareSubline">أتتبع كل مصاريفي يومياً بدون إنترنت وأحوّل الفائض للادخار والاستثمار.</p>
 
-        <!-- PANEL 2: SAVINGS & INVESTMENT -->
-        <div id="panel-vault" class="panel">
-            <div class="card">
-                <div class="card-header">
-                    <h2 class="card-title">🔐 خزنة الادخار والاستثمار التراكمية</h2>
-                </div>
-                <div class="vault-grid">
-                    <div class="vault-box">
-                        <span>💰 صندوق الادخار</span>
-                        <strong id="totalSavingsDisplay">0 ل.س</strong>
-                    </div>
-                    <div class="vault-box">
-                        <span>📈 محفظة الاستثمار</span>
-                        <strong id="totalInvestDisplay">0 ل.س</strong>
+                    <div class="share-metrics">
+                        <div class="share-metric-box">
+                            <span>نسبة التوفير الأسبوعية</span>
+                            <strong id="shareSavingsPct">100%</strong>
+                        </div>
+                        <div class="share-metric-box">
+                            <span>المشتريات المسجلة</span>
+                            <strong id="shareItemsCount">0 أغراض</strong>
+                        </div>
+                        <div class="share-metric-box">
+                            <span>الأسابيع المنجزة</span>
+                            <strong id="shareWeeksCount">0 أسابيع</strong>
+                        </div>
+                        <div class="share-metric-box">
+                            <span>التقييم المالي</span>
+                            <strong id="shareGrade">ممتاز 🌟</strong>
+                        </div>
                     </div>
                 </div>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                    <button type="button" id="copyShareBtn" class="btn-primary" style="font-size:0.86rem;">
+                        📋 نسخ بطاقة الإنجاز
+                    </button>
+                    <button type="button" id="nativeShareBtn" class="btn-secondary" style="justify-content:center;">
+                        📤 إرسال عبر واتساب/تطبيقات
+                    </button>
+                </div>
             </div>
 
+            <!-- أرشيف الأسابيع السابقة -->
             <div class="card">
                 <div class="card-header">
-                    <h2 class="card-title">🔄 إغلاق الأسبوع وترحيل الفائض</h2>
+                    <h2 class="card-title">🗂️ سجل الأسابيع السابقة (Archive)</h2>
                 </div>
-                <p style="font-size:0.84rem; color:var(--text-muted); margin-top:0;">
-                    الفائض المتبقي حالياً: <strong id="surplusPreview" style="color:var(--primary);">0</strong>. حدد نسبة الاستثمار والباقي سيذهب للادخار:
+                <div id="archiveList" class="purchase-list"></div>
+            </div>
+
+            <!-- النسخ الاحتياطي والاستعادة -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">💾 النسخ الاحتياطي والاستعادة (أوفلاين)</h2>
+                </div>
+                <p style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:10px;">
+                    احفظ نسخة من بياناتك كملف JSON أو نص احتياطي لإرساله لنفسك واستعادته في أي وقت:
                 </p>
-                <div class="input-group">
-                    <input type="number" id="investRatioInput" class="field" value="50" min="0" max="100" style="max-width:90px; text-align:center;" />
-                    <span style="align-self:center; font-size:0.85rem; color:var(--text-muted);">% للاستثمار / والباقي للادخار</span>
+                <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                    <button type="button" id="exportDataBtn" class="btn-secondary">⬇️ تصدير ملف JSON</button>
+                    <button type="button" id="copyBackupTextBtn" class="btn-secondary">📄 نسخ نص احتياطي</button>
+                    <label class="btn-secondary" style="cursor:pointer;">
+                        ⬆️ استيراد ملف JSON
+                        <input type="file" id="importDataInput" accept=".json" style="display:none;" />
+                    </label>
+                    <button type="button" id="openPasteRestoreBtn" class="btn-secondary">📥 استعادة من نص</button>
                 </div>
-                <div class="input-group">
-                    <input type="text" id="vaultNoteInput" class="field" placeholder="ملاحظة حفظ القيمة (مثلاً: شراء ذهب أو دولار)" />
+                <div style="display:flex; flex-wrap:wrap; gap:8px; padding-top:8px; border-top:1px dashed var(--border-color);">
+                    <button type="button" id="loadDemoBtn" class="btn-secondary">🧪 تعبئة بيانات تجريبية</button>
+                    <button type="button" id="resetAllBtn" class="btn-secondary" style="color:var(--danger); border-color:var(--danger-light);">🗑️ تصفير البيانات</button>
                 </div>
-                <button id="closeWeekBtn" class="btn btn-primary" style="width:100%;">إغلاق الأسبوع وبدء أسبوع جديد</button>
             </div>
+        </section>
+    </div>
+
+    <!-- شريط التنقل السفلي -->
+    <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+        <div class="bottom-nav-inner">
+            <button type="button" class="nav-item active" data-tab="home">
+                <span style="font-size:1.15rem;">🏠</span>
+                <span>الأسبوع الحالي</span>
+            </button>
+            <button type="button" class="nav-item" data-tab="vault">
+                <span style="font-size:1.15rem;">💰</span>
+                <span>الادخار والاستثمار</span>
+            </button>
+            <button type="button" class="nav-item" data-tab="share">
+                <span style="font-size:1.15rem;">🏆</span>
+                <span>السجل والمشاركة</span>
+            </button>
         </div>
+    </nav>
 
-        <!-- PANEL 3: HISTORY, SHARE & BACKUP -->
-        <div id="panel-share" class="panel">
-            <div class="card">
-                <div class="card-header">
-                    <h2 class="card-title">🏆 بطاقة إنجازك للمشاركة مع الأصدقاء</h2>
+    <!-- ========================================== -->
+    <!-- النوافذ المنبثقة (Modals)                  -->
+    <!-- ========================================== -->
+    <!-- 1. نافذة تعديل دخل الأسبوع -->
+    <div id="incomeModal" class="modal-backdrop" role="dialog" aria-modal="true">
+        <div class="modal-box">
+            <div class="card-header">
+                <h3 class="card-title">💵 تحديد دخل الأسبوع والعملة</h3>
+                <button type="button" class="icon-btn close-modal" style="width:32px; height:32px;">✕</button>
+            </div>
+            <form id="incomeForm">
+                <div class="input-group" style="margin-bottom:12px;">
+                    <label for="weeklyIncomeInput">الدخل المخصص لبداية الأسبوع</label>
+                    <input type="number" id="weeklyIncomeInput" class="form-input" step="any" min="0" inputmode="decimal" required />
                 </div>
-                <div class="share-preview" id="shareCardBox">
-                    <div class="share-score" id="shareRating">التقييم: ممتاز 🌟</div>
-                    <div style="font-size:1.1rem; font-weight:800; margin-bottom:4px;">تحدي الالتزام الأسبوعي</div>
-                    <div style="font-size:0.85rem; opacity:0.85;" id="shareSummaryText">نسبة التوفير الحالية: 0% | عدد المشتريات: 0</div>
+                <div class="input-group" style="margin-bottom:16px;">
+                    <label for="currencySelect">العملة</label>
+                    <select id="currencySelect" class="form-select">
+                        <option value="ل.س">الليرة السورية (ل.س)</option>
+                        <option value="₺">الليرة التركية (₺)</option>
+                        <option value="$">الدولار الأمريكي ($)</option>
+                    </select>
                 </div>
-                <button id="copyShareBtn" class="btn btn-primary" style="width:100%;">📋 نسخ ملخص الإنجاز لمشاركته</button>
+                <button type="submit" class="btn-primary">💾 حفظ الدخل الأسبوعي</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. نافذة تعديل الأيام المتبقية من الأسبوع -->
+    <div id="daysModal" class="modal-backdrop" role="dialog" aria-modal="true">
+        <div class="modal-box">
+            <div class="card-header">
+                <h3 class="card-title">📅 الأيام المتبقية في الأسبوع</h3>
+                <button type="button" class="icon-btn close-modal" style="width:32px; height:32px;">✕</button>
+            </div>
+            <form id="daysForm">
+                <div class="input-group" style="margin-bottom:12px;">
+                    <label for="customDaysInput">كم يوماً تبقى من أسبوعك الحالي؟ (1 إلى 7)</label>
+                    <input type="number" id="customDaysInput" class="form-input" min="1" max="14" required />
+                </div>
+                <button type="submit" class="btn-primary">تحديث السقف اليومي</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. نافذة إضافة اختصار مصروف سريع -->
+    <div id="quickTagModal" class="modal-backdrop" role="dialog" aria-modal="true">
+        <div class="modal-box">
+            <div class="card-header">
+                <h3 class="card-title">⚡ إضافة اختصار مصروف متكرر</h3>
+                <button type="button" class="icon-btn close-modal" style="width:32px; height:32px;">✕</button>
+            </div>
+            <form id="quickTagForm">
+                <div class="input-group" style="margin-bottom:10px;">
+                    <label for="tagNameInput">اسم الاختصار (مثال: قهوة، خبز، سرفيس)</label>
+                    <input type="text" id="tagNameInput" class="form-input" required />
+                </div>
+                <div class="input-group" style="margin-bottom:10px;">
+                    <label for="tagPriceInput">السعر الافتراضي (<span class="curr-inline">ل.س</span>) - اختياري</label>
+                    <input type="number" id="tagPriceInput" class="form-input" step="any" min="0" placeholder="0" inputmode="decimal" />
+                </div>
+                <div class="input-group" style="margin-bottom:14px;">
+                    <label for="tagCatSelect">التصنيف</label>
+                    <select id="tagCatSelect" class="form-select">
+                        <option value="food">🍔 طعام</option>
+                        <option value="transport">🚌 مواصلات</option>
+                        <option value="shopping">👕 تسوق</option>
+                        <option value="bills">🧾 فواتير</option>
+                        <option value="fun">🎮 ترفيه</option>
+                        <option value="other">📦 أخرى</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">➕ حفظ الاختصار</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 4. نافذة إنهاء الأسبوع وترحيل الفائض -->
+    <div id="closeWeekModal" class="modal-backdrop" role="dialog" aria-modal="true">
+        <div class="modal-box">
+            <div class="card-header">
+                <h3 class="card-title">🏁 إنهاء الأسبوع وترحيل الفائض</h3>
+                <button type="button" class="icon-btn close-modal" style="width:32px; height:32px;">✕</button>
+            </div>
+            <p style="font-size:0.84rem; color:var(--text-secondary); margin-bottom:12px;">
+                الفائض المتبقي من هذا الأسبوع: <strong id="modalSurplusDisplay" style="color:var(--primary); font-size:1.05rem;">0 ل.س</strong>
+            </p>
+
+            <div style="background:var(--bg-muted); padding:12px; border-radius:12px; border:1px solid var(--border-color); margin-bottom:12px;">
+                <div style="display:flex; justify-content:space-between; font-size:0.8rem; font-weight:800;">
+                    <span style="color:var(--primary);">🏦 ادخار: <span id="modalSavePct">50</span>% (<span id="modalSaveAmt">0</span>)</span>
+                    <span style="color:var(--accent-invest);">📈 استثمار: <span id="modalInvestPct">50</span>% (<span id="modalInvestAmt">0</span>)</span>
+                </div>
+                <input type="range" id="modalSplitSlider" class="range-slider" min="0" max="100" step="5" value="50" />
             </div>
 
-            <div class="card">
-                <div class="card-header">
-                    <h2 class="card-title">💾 النسخ الاحتياطي أوفلاين</h2>
-                </div>
-                <div class="input-group" style="margin-bottom:0;">
-                    <button id="exportJsonBtn" class="btn btn-ghost" style="flex:1;">⬇️ تصدير ملف</button>
-                    <button id="importJsonBtn" class="btn btn-ghost" style="flex:1;">⬆️ استعادة ملف</button>
-                    <input type="file" id="importFileInput" accept=".json" style="display:none;" />
-                </div>
+            <div class="input-group" style="margin-bottom:14px;">
+                <label for="modalPreserveNote">🛡️ ملاحظة حفظ القيمة (اختياري)</label>
+                <input type="text" id="modalPreserveNote" class="form-input" placeholder="مثال: تم تصريف الفائض إلى 30$ أو ذهب" />
             </div>
 
-            <div class="card">
-                <div class="card-header">
-                    <h2 class="card-title">📅 أرشيف الأسابيع السابقة</h2>
-                </div>
-                <div id="historyList"></div>
+            <button type="button" id="confirmCloseWeekBtn" class="btn-primary">✨ ترحيل الفائض وبدء أسبوع جديد</button>
+        </div>
+    </div>
+
+    <!-- 5. نافذة إضافة هدف ادخار -->
+    <div id="goalModal" class="modal-backdrop" role="dialog" aria-modal="true">
+        <div class="modal-box">
+            <div class="card-header">
+                <h3 class="card-title">🎯 إضافة هدف ادخار جديد</h3>
+                <button type="button" class="icon-btn close-modal" style="width:32px; height:32px;">✕</button>
             </div>
+            <form id="goalForm">
+                <div class="input-group" style="margin-bottom:10px;">
+                    <label for="goalTitleInput">اسم الهدف (مثال: صندوق طوارئ، لابتوب، ليرة ذهب)</label>
+                    <input type="text" id="goalTitleInput" class="form-input" required />
+                </div>
+                <div class="input-group" style="margin-bottom:14px;">
+                    <label for="goalTargetInput">المبلغ المستهدف (<span class="curr-inline">ل.س</span>)</label>
+                    <input type="number" id="goalTargetInput" class="form-input" step="any" min="1" inputmode="decimal" required />
+                </div>
+                <button type="submit" class="btn-primary">💾 إضافة الهدف</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 6. نافذة استعادة النسخة الاحتياطية من نص -->
+    <div id="pasteRestoreModal" class="modal-backdrop" role="dialog" aria-modal="true">
+        <div class="modal-box">
+            <div class="card-header">
+                <h3 class="card-title">📥 استعادة البيانات من نص احتياطي</h3>
+                <button type="button" class="icon-btn close-modal" style="width:32px; height:32px;">✕</button>
+            </div>
+            <div class="input-group" style="margin-bottom:12px;">
+                <label for="backupTextArea">الصق النص الاحتياطي (JSON) هنا:</label>
+                <textarea id="backupTextArea" class="form-textarea" rows="5" placeholder='{"weeklyIncome": ...}'></textarea>
+            </div>
+            <button type="button" id="confirmPasteRestoreBtn" class="btn-primary">✅ استعادة البيانات الآن</button>
+        </div>
+    </div>
+
+    <!-- 7. نافذة شرح التثبيت أوفلاين -->
+    <div id="installModal" class="modal-backdrop" role="dialog" aria-modal="true">
+        <div class="modal-box">
+            <div class="card-header">
+                <h3 class="card-title">📲 تثبيت التطبيق أوفلاين على هاتفك</h3>
+                <button type="button" class="icon-btn close-modal" style="width:32px; height:32px;">✕</button>
+            </div>
+            <div style="font-size:0.85rem; color:var(--text-secondary); display:flex; flex-direction:column; gap:10px; margin-bottom:14px;">
+                <p><strong>1. أندرويد (Chrome):</strong> اضغط على القائمة (⋮) ثم اختر <strong>"الإضافة إلى الشاشة الرئيسية"</strong>.</p>
+                <p><strong>2. آيفون (Safari):</strong> اضغط على زر المشاركة في الأسفل ثم اختر <strong>"إضافة إلى الصفحة الرئيسية"</strong>.</p>
+                <p style="background:var(--primary-light); color:var(--primary-text); padding:10px; border-radius:10px; font-weight:700;">
+                    ✅ سيعمل التطبيق من أيقونته مباشرة بدون إنترنت، وتبقى كافة أرقامك محفوظة في ذاكرة هاتفك.
+                </p>
+            </div>
+            <button type="button" class="btn-primary close-modal">تمام، فهمت!</button>
         </div>
     </div>
 
